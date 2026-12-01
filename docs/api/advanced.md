@@ -7,19 +7,30 @@ Implement `CelestialType` and register it before any celestials of that type are
 ```java
 import com.mojang.serialization.Codec;
 import net.minecraft.resources.ResourceLocation;
-import shipwrights.genesis.space.properties.CelestialProperties;
-import shipwrights.genesis.space.properties.EmptyProperties;
-import shipwrights.genesis.space.renderer.CelestialRenderer;
-import shipwrights.genesis.space.type.CelestialType;
+import shipwrights.neogenesis.space.properties.CelestialProperties;
+import shipwrights.neogenesis.space.properties.EmptyProperties;
+import shipwrights.neogenesis.space.renderer.CelestialRenderer;
+import shipwrights.neogenesis.space.type.CelestialType;
 
 public class GasGiantType implements CelestialType {
 
     public static final GasGiantType INSTANCE = new GasGiantType();
     private static final ResourceLocation ID = ResourceLocation.parse("yourmod:gas_giant");
 
-    @Override public boolean castsLight()  { return false; }
-    @Override public boolean castsShadow() { return true; }
-    @Override public boolean isVisitable() { return false; }
+    @Override
+    public boolean castsLight() {
+        return false;
+    }
+
+    @Override
+    public boolean castsShadow() {
+        return true;
+    }
+
+    @Override
+    public boolean isVisitable() {
+        return false;
+    }
 
     @Override
     public @NotNull CelestialRenderer getRenderer() {
@@ -27,7 +38,9 @@ public class GasGiantType implements CelestialType {
     }
 
     @Override
-    public @NotNull ResourceLocation getID() { return ID; }
+    public @NotNull ResourceLocation getID() {
+        return ID;
+    }
 
     @Override
     public @NotNull Codec<? extends CelestialProperties> propertiesCodec() {
@@ -92,16 +105,16 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
-import shipwrights.genesis.space.Celestial;
-import shipwrights.genesis.space.transformProvider.CelestialTransformProvider;
+import shipwrights.neogenesis.space.Celestial;
+import shipwrights.neogenesis.space.transformProvider.CelestialTransformProvider;
 
 public class FigureEightTransformProvider implements CelestialTransformProvider {
 
     public static final Codec<FigureEightTransformProvider> CODEC = RecordCodecBuilder.create(instance ->
-        instance.group(
-            Codec.DOUBLE.fieldOf("size").forGetter(p -> p.size),
-            Codec.DOUBLE.fieldOf("period").forGetter(p -> p.period)
-        ).apply(instance, FigureEightTransformProvider::new)
+            instance.group(
+                    Codec.DOUBLE.fieldOf("size").forGetter(p -> p.size),
+                    Codec.DOUBLE.fieldOf("period").forGetter(p -> p.period)
+            ).apply(instance, FigureEightTransformProvider::new)
     );
 
     private final double size;
@@ -132,8 +145,8 @@ public class FigureEightTransformProvider implements CelestialTransformProvider 
 
     public static void register() {
         CelestialTransformProvider.register(
-            ResourceLocation.parse("yourmod:figure_eight"),
-            CODEC
+                ResourceLocation.parse("yourmod:figure_eight"),
+                CODEC
         );
     }
 }

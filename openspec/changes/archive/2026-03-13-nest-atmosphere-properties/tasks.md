@@ -1,6 +1,6 @@
 ## 1. Create Atmosphere record
 
-- [x] 1.1 Create `src/main/java/shipwrights/genesis/space/planet_properties/Atmosphere.java` as a Java record with fields `double density`, `double thickness`, `boolean precipitation`, `PlanetColorPalette color`
+- [x] 1.1 Create `neogenesis` as a Java record with fields `double density`, `double thickness`, `boolean precipitation`, `PlanetColorPalette color`
 - [x] 1.2 Add `public static final Codec<Atmosphere> CODEC` to `Atmosphere.java` using `RecordCodecBuilder` mapping each field by its JSON name
 
 ## 2. Refactor PlanetProperties
