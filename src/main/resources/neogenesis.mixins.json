@@ -32,7 +32,6 @@
   ],
   "mixins": [
     "AmbientParticleSettingsMixin",
-    "BlockBehaviourAccessor",
     "ConfigValueMixin",
     "EntityMixin",
     "FallingBlockEntityAccessor",

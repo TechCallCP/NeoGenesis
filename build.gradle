@@ -129,6 +129,30 @@ dependencies {
 
     // Local JAR dependencies (Pehkui-3.8.3+1.21-neoforge.jar & Sable Physics)
     implementation(fileTree(dir: 'libs', include: ['*.jar']))
+    jarJar("local:kotlinforforge:5.13.0:all") {
+        version {
+            strictly "[5.13.0,)"
+            prefer "5.13.0"
+        }
+    }
+    jarJar("local:lodestone-1.21.1:1.8.2") {
+        version {
+            strictly "[1.8.2,)"
+            prefer "1.8.2"
+        }
+    }
+    jarJar("local:zps-1.21.1:2.7.1") {
+        version {
+            strictly "[2.7.1,)"
+            prefer "2.7.1"
+        }
+    }
+    jarJar("local:kelvin-neoforge-1.21.1:0.5.2") {
+        version {
+            strictly "[0.5.2,)"
+            prefer "0.5.2"
+        }
+    }
 
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")

@@ -20,7 +20,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import shipwrights.neogenesis.NeoGenesisMod;
 import shipwrights.neogenesis.content.block.datagen.BlockDataGenerator;
 import shipwrights.neogenesis.content.item.GenesisItems;
-import shipwrights.neogenesis.mixin.BlockBehaviourAccessor;
 
 import java.util.Optional;
 
@@ -856,7 +855,7 @@ public class GenesisBlocks {
                     case slab -> {
                         String id = entry.getKey() + "_slab";
                         DeferredHolder<Block, Block> slab = BLOCKS.register(id,
-                                () -> new SlabBlock(((BlockBehaviourAccessor) blockLookup(entry.getKey()).get().get()).getProperties()));
+                                () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(blockLookup(entry.getKey()).orElseThrow().get())));
 
                         GenesisItems.DYNAMIC_ITEMS.put(id, GenesisItems.ITEMS.register(id,
                                 () -> new BlockItem(slab.get(), new Item.Properties())));
@@ -866,7 +865,7 @@ public class GenesisBlocks {
                         DeferredHolder<Block, Block> stairs = BLOCKS.register(id,
                                 () -> {
                                     Block block = blockLookup(entry.getKey()).get().get();
-                                    return new StairBlock(block.defaultBlockState(), ((BlockBehaviourAccessor) block).getProperties());
+                                    return new StairBlock(block.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(block));
                                 });
 
                         GenesisItems.DYNAMIC_ITEMS.put(id, GenesisItems.ITEMS.register(id,

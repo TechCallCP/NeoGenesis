@@ -9,5 +9,4 @@ Dataplanets would like to create the options for events to occur when the player
 
 - Intelligent species have conflicts/Events on planets and stations
 - A planet may be destroyed or created
-- Radios can transmit world/lore information 
 - Events can occur anywhere in the universe that might eventually have consequences

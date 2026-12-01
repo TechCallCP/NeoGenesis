@@ -27,7 +27,6 @@ Key:<br>
 - Players can collide with planets
 
 ### ZPS Features:
-- Radios work cross dimension
 - Item logistics
 - Fluid & gas pipes
 - FE generation
