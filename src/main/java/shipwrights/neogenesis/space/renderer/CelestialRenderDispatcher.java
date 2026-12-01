@@ -3,6 +3,7 @@ package shipwrights.neogenesis.space.renderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -23,11 +24,34 @@ import shipwrights.neogenesis.space.type.CelestialType;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
 @EventBusSubscriber(modid = NeoGenesisMod.MOD_ID, value = Dist.CLIENT)
 public class CelestialRenderDispatcher {
 
     private static Boolean oculusLoaded = null;
+    private static final Map<ResourceLocation, Supplier<CelestialRenderer>> RENDERER_FACTORIES = new ConcurrentHashMap<>();
+    private static final Map<ResourceLocation, CelestialRenderer> RENDERERS = new ConcurrentHashMap<>();
+
+    static {
+        registerRenderer(ResourceLocation.fromNamespaceAndPath(NeoGenesisMod.MOD_ID, "star"), StarRenderer::new);
+        registerRenderer(ResourceLocation.fromNamespaceAndPath(NeoGenesisMod.MOD_ID, "body"), PlanetRenderer::new);
+        registerRenderer(ResourceLocation.fromNamespaceAndPath(NeoGenesisMod.MOD_ID, "blackhole"), BlackholeRenderer::new);
+    }
+
+    public static void registerRenderer(ResourceLocation typeId, Supplier<CelestialRenderer> rendererFactory) {
+        RENDERER_FACTORIES.put(typeId, rendererFactory);
+        RENDERERS.remove(typeId);
+    }
+
+    private static CelestialRenderer getRenderer(CelestialType type) {
+        return RENDERERS.computeIfAbsent(type.getID(), id -> {
+            Supplier<CelestialRenderer> rendererFactory = RENDERER_FACTORIES.get(id);
+            return rendererFactory == null ? null : rendererFactory.get();
+        });
+    }
 
     private static boolean isOculusLoaded() {
         if (oculusLoaded == null) oculusLoaded = ModList.get().isLoaded("oculus");
@@ -51,7 +75,7 @@ public class CelestialRenderDispatcher {
         }
 
         long ticks = NeoGenesisMod.getTicks(level);
-        float partialTick = NeoGenesisMod.getPartialTick(level, event);
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
         Vec3 cameraPos = event.getCamera().getPosition();
 
         VantagePoint vantagePoint = VantagePoint.get(level, new Vector3d(cameraPos.x, cameraPos.y, cameraPos.z), ticks, partialTick);
@@ -73,7 +97,8 @@ public class CelestialRenderDispatcher {
                 }
 
                 CelestialType type = celestial.type();
-                CelestialRenderer renderer = type.getRenderer();
+                CelestialRenderer renderer = getRenderer(type);
+                if (renderer == null) continue;
 
                 renderer.setup(event, vantagePoint);
                 renderer.invoke(event, celestial, vantagePoint);

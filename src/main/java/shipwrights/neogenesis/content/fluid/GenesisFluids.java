@@ -1,7 +1,6 @@
 package shipwrights.neogenesis.content.fluid;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -11,11 +10,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Fluid;
 
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -34,11 +29,6 @@ public class GenesisFluids {
             DeferredRegister.create(Registries.BLOCK, NeoGenesisMod.MOD_ID);
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(Registries.ITEM, NeoGenesisMod.MOD_ID);
-
-    private static final ResourceLocation STILL_RL = ResourceLocation.fromNamespaceAndPath(NeoGenesisMod.MOD_ID, "block/miasma_still");
-    private static final ResourceLocation FLOWING_RL = ResourceLocation.fromNamespaceAndPath(NeoGenesisMod.MOD_ID, "block/miasma_flow");
-    private static final ResourceLocation OVERLAY_RL = ResourceLocation.fromNamespaceAndPath(NeoGenesisMod.MOD_ID, "block/miasma_overlay");
-    private static final int TINT_COLOR = 0xCC8B9A32;
 
     public static final DeferredHolder<FluidType, FluidType> MIASMA_FLUID_TYPE = FLUID_TYPES.register("miasma",
             () -> new FluidType(FluidType.Properties.create()
@@ -79,33 +69,5 @@ public class GenesisFluids {
         FLUIDS.register(eventBus);
         BLOCKS.register(eventBus);
         ITEMS.register(eventBus);
-
-        if (FMLLoader.getDist() == Dist.CLIENT) {
-            eventBus.addListener(GenesisFluids::onRegisterClientExtensions);
-        }
-    }
-
-    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerFluidType(new IClientFluidTypeExtensions() {
-            @Override
-            public ResourceLocation getStillTexture() {
-                return STILL_RL;
-            }
-
-            @Override
-            public ResourceLocation getFlowingTexture() {
-                return FLOWING_RL;
-            }
-
-            @Override
-            public ResourceLocation getOverlayTexture() {
-                return OVERLAY_RL;
-            }
-
-            @Override
-            public int getTintColor() {
-                return TINT_COLOR;
-            }
-        }, MIASMA_FLUID_TYPE.get());
     }
 }

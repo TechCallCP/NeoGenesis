@@ -40,7 +40,7 @@ public class PlanetAtmosphereRenderer implements CelestialRenderer {
         ClientLevel level = ((LevelRendererAccessor) event.getLevelRenderer()).getLevel();
         Registry<Celestial> registry = NeoGenesisMod.getCelestialRegistry(level);
         long ticks = NeoGenesisMod.getTicks(level);
-        float partialTick = NeoGenesisMod.getPartialTick(level, event);
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
         Vector3dc position = toRender.getPosition(ticks, partialTick, registry);
         Quaterniondc rotation = toRender.getRotation(ticks, partialTick, registry);
         double size = toRender.getActualSize();
@@ -110,7 +110,7 @@ public class PlanetAtmosphereRenderer implements CelestialRenderer {
         ClientLevel level = ((LevelRendererAccessor) event.getLevelRenderer()).getLevel();
         Registry<Celestial> reg = NeoGenesisMod.getCelestialRegistry(level);
         long ticks = NeoGenesisMod.getTicks(level);
-        float partialTick = NeoGenesisMod.getPartialTick(level, event);
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
 
         Vector3dc starPosition = toRender.getNearestStar(ticks, partialTick, reg).getPosition(ticks, partialTick, reg);
         Vector3dc planetPosition = toRender.getPosition(ticks, partialTick, reg);

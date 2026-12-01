@@ -6,10 +6,10 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import shipwrights.neogenesis.NeoGenesisMod;
-import shipwrights.neogenesis.client.WormholeAmbianceHandler;
 
 public record VoidEngineSoundPacket(BlockPos enginePos) implements CustomPacketPayload {
 
@@ -29,13 +29,6 @@ public record VoidEngineSoundPacket(BlockPos enginePos) implements CustomPacketP
     }
 
     public static void handle(VoidEngineSoundPacket payload, IPayloadContext context) {
-        context.enqueueWork(() -> ClientHandler.handle(payload));
-    }
-
-    private static class ClientHandler {
-        public static void handle(VoidEngineSoundPacket packet) {
-            WormholeAmbianceHandler.voidEngineStartPos = packet.enginePos();
-            WormholeAmbianceHandler.playVoidEngineStart();
-        }
+        context.enqueueWork(() -> NeoForge.EVENT_BUS.post(new ClientPacketEvent(payload)));
     }
 }

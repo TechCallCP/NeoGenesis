@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
 import shipwrights.neogenesis.space.properties.CelestialProperties;
-import shipwrights.neogenesis.space.renderer.CelestialRenderer;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,8 +18,6 @@ public interface CelestialType {
     boolean castsShadow();
 
     boolean isVisitable();
-
-    @NotNull CelestialRenderer getRenderer();
 
     @NotNull ResourceLocation getID();
 

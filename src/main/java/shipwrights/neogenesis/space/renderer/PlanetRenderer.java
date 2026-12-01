@@ -66,7 +66,7 @@ public class PlanetRenderer implements CelestialRenderer {
     public void invoke(@NotNull RenderLevelStageEvent event, @NotNull Celestial toRender, @NotNull VantagePoint vantagePoint) {
         ClientLevel level = ((LevelRendererAccessor) event.getLevelRenderer()).getLevel();
         long ticks = NeoGenesisMod.getTicks(level);
-        float partialTick = NeoGenesisMod.getPartialTick(level, event);
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
 
         Registry<Celestial> registry = NeoGenesisMod.getCelestialRegistry(level);
         Vector3dc position = toRender.getPosition(ticks, partialTick, registry);

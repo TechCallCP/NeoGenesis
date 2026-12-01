@@ -11,10 +11,6 @@ import shipwrights.neogenesis.space.properties.CelestialProperties;
 import shipwrights.neogenesis.space.properties.EmptyProperties;
 import shipwrights.neogenesis.space.properties.PlanetProperties;
 import shipwrights.neogenesis.space.properties.StarProperties;
-import shipwrights.neogenesis.space.renderer.BlackholeRenderer;
-import shipwrights.neogenesis.space.renderer.CelestialRenderer;
-import shipwrights.neogenesis.space.renderer.PlanetRenderer;
-import shipwrights.neogenesis.space.renderer.StarRenderer;
 
 public class BuiltinCelestialTypes {
 
@@ -27,14 +23,6 @@ public class BuiltinCelestialTypes {
 
         @Override
         public boolean isVisitable() { return false; }
-
-        private CelestialRenderer renderer = null;
-
-        @Override
-        public @NotNull CelestialRenderer getRenderer() {
-            if (renderer == null) renderer = new StarRenderer();
-            return renderer;
-        }
 
         @Override
         public @NotNull ResourceLocation getID() {
@@ -57,14 +45,6 @@ public class BuiltinCelestialTypes {
         @Override
         public boolean isVisitable() { return true; }
 
-        private CelestialRenderer renderer = null;
-
-        @Override
-        public @NotNull CelestialRenderer getRenderer() {
-            if (renderer == null) renderer = new PlanetRenderer();
-            return renderer;
-        }
-
         @Override
         public @NotNull ResourceLocation getID() {
             return ResourceLocation.fromNamespaceAndPath(NeoGenesisMod.MOD_ID, "body");
@@ -85,14 +65,6 @@ public class BuiltinCelestialTypes {
 
         @Override
         public boolean isVisitable() { return false; }
-
-        private CelestialRenderer renderer = null;
-
-        @Override
-        public @NotNull CelestialRenderer getRenderer() {
-            if (renderer == null) renderer = new BlackholeRenderer();
-            return renderer;
-        }
 
         @Override
         public @NotNull ResourceLocation getID() {

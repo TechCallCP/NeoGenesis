@@ -38,7 +38,7 @@ public class BlackholeRenderer implements CelestialRenderer {
         ClientLevel level = ((LevelRendererAccessor) event.getLevelRenderer()).getLevel();
         Registry<Celestial> registry = NeoGenesisMod.getCelestialRegistry(level);
         long ticks = NeoGenesisMod.getTicks(level);
-        float partialTick = NeoGenesisMod.getPartialTick(level, event);
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
         Vector3dc position = toRender.getPosition(ticks, partialTick, registry);
         Quaterniondc rotation = toRender.getRotation(ticks, partialTick, registry);
 

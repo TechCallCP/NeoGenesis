@@ -9,19 +9,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 import org.slf4j.Logger;
 
-import shipwrights.neogenesis.client.DimensionSpecialEffectsManagerMixin;
-import shipwrights.neogenesis.client.GenesisClientSetup;
 import shipwrights.neogenesis.commands.NeogenesisCommandArguments;
 import shipwrights.neogenesis.content.block.GenesisBlocks;
 import shipwrights.neogenesis.content.blockentity.GenesisBlockEntities;
@@ -74,15 +68,6 @@ public class NeoGenesisMod {
         NeoForge.EVENT_BUS.register(SableEntitySpaceHandler.class);
 
         modEventBus.addListener(this::commonSetup);
-
-        if (FMLLoader.getDist() == Dist.CLIENT) {
-            modEventBus.addListener(this::clientSetup);
-            modEventBus.addListener(GenesisClientSetup::onClientSetup);
-            modEventBus.addListener(GenesisClientSetup::onRegisterMenuScreens);
-            modEventBus.addListener(GenesisClientSetup::onRegisterReloadListeners);
-            modEventBus.addListener(GenesisClientSetup::registerParticleProvider);
-            modEventBus.addListener(DimensionSpecialEffectsManagerMixin::registerDimensionEffects);
-        }
     }
 
     public static boolean isMiniScale(ServerLevel level) {
@@ -96,8 +81,6 @@ public class NeoGenesisMod {
     private void commonSetup(final FMLCommonSetupEvent event) {
     }
 
-    private void clientSetup(final FMLClientSetupEvent event) {
-    }
 
     public static boolean isSpaceDimension(Level level) {
         return level != null && level.dimension().location().getNamespace().equals(MOD_ID)
@@ -132,10 +115,6 @@ public class NeoGenesisMod {
 
     public static long getTicks(Level level) {
         return level.getGameTime() + clientTimeOffset;
-    }
-
-    public static float getPartialTick(Level level, RenderLevelStageEvent event) {
-        return event.getPartialTick().getGameTimeDeltaPartialTick(true);
     }
 
     public static double getDimensionScale(ServerLevel level) {

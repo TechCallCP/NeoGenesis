@@ -5,10 +5,10 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import shipwrights.neogenesis.NeoGenesisMod;
-import shipwrights.neogenesis.client.ClientStorage;
 
 public record EnteringWarpPacket() implements CustomPacketPayload {
 
@@ -24,8 +24,6 @@ public record EnteringWarpPacket() implements CustomPacketPayload {
     }
 
     public static void handle(EnteringWarpPacket payload, IPayloadContext context) {
-        context.enqueueWork(() -> {
-            ClientStorage.goingToFromWormhole = true;
-        });
+        context.enqueueWork(() -> NeoForge.EVENT_BUS.post(new ClientPacketEvent(payload)));
     }
 }
